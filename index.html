@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Queue System</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🏥 Smart Queue System</h1>
+
+    <div class="tabs">
+      <button id="patientTab" class="active">Patient</button>
+      <button id="adminTab">Admin</button>
+    </div>
+
+    <div id="patientView">
+      <label>Select Department:</label>
+      <select id="departmentSelect">
+        <option value="Cardiology">Cardiology</option>
+        <option value="Orthopedics">Orthopedics</option>
+        <option value="Pharmacy">Pharmacy</option>
+      </select>
+
+      <button id="takeToken">Take a Token</button>
+
+      <p>Your Token:</p>
+      <div id="myToken" class="token-display">-</div>
+
+      <div id="qrcode"></div>
+      <button id="downloadQR" style="margin:10px;">Download QR</button>
+
+      <p id="waitTime"></p>
+
+      <h3>Current Queue</h3>
+      <div id="queueDisplay" class="queue-cards"></div>
+      <button id="nextTokenBtn">Next Token</button>
+    </div>
+
+    <div id="adminView" style="display:none;">
+      <h2>Admin Dashboard</h2>
+      <div id="queues"></div>
+      <h3>Average Waiting Time (min)</h3>
+      <canvas id="avgChart" width="400" height="200"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
